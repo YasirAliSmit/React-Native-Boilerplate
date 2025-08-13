@@ -1,50 +1,84 @@
-# Welcome to your Expo app 👋
+⚡ React Native Boilerplate Setup Guide
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A modern, ready-to-use React Native boilerplate featuring TypeScript path aliases, Zod validation, React Query, i18n translation support, SVG rendering, and clean project structure — so you can skip the repetitive setup and jump straight into building your app 🚀.
 
-## Get started
+This boilerplate is designed for speed, scalability, and developer happiness.
 
-1. Install dependencies
+📂 1. Copy the Boilerplate App Folder
 
-   ```bash
-   npm install
-   ```
+Copy the app folder from the boilerplate and paste it into your latest React Native project.
 
-2. Start the app
+⚙️ 2. Update tsconfig.json
 
-   ```bash
-   npx expo start
-   ```
+Replace the contents of your tsconfig.json file with:
 
-In the output, you'll find options to open the app in a
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["**/*.ts", "**/*.tsx"]
+}
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+📦 3. Install Dependencies
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+Run the following commands to install the required packages:
 
-## Get a fresh project
 
-When you're ready, run:
+yarn add zod @tanstack/react-query react-i18next i18next react-native-confirmation-code-field react-native-date-picker react-native-svg react-native-svg-transformer
 
-```bash
-npm run reset-project
-```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+🖼 4. Configure Metro for SVG Support
 
-## Learn more
+Replace the contents of your metro.config.js file with:
 
-To learn more about developing your project with Expo, look at the following resources:
+// Learn more: https://docs.expo.dev/guides/customizing-metro
+const { getDefaultConfig } = require('expo/metro-config');
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+/** @type {import('expo/metro-config').MetroConfig} */
+module.exports = (() => {
+  const config = getDefaultConfig(__dirname);
+  const { transformer, resolver } = config;
 
-## Join the community
+  config.transformer = {
+    ...transformer,
+    babelTransformerPath: require.resolve('react-native-svg-transformer/expo'),
+  };
 
-Join our community of developers creating universal apps.
+  config.resolver = {
+    ...resolver,
+    assetExts: resolver.assetExts.filter((ext) => ext !== 'svg'),
+    sourceExts: [...resolver.sourceExts, 'svg'],
+  };
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+  return config;
+})();
+
+🗂 5. Recommended Folder Structure
+project-root/
+│
+├── app/                   # Main app entry
+├── src/                   # Application source code
+│   ├── assets/            # Images, icons, fonts, etc.
+│   ├── components/        # Reusable UI components
+│   ├── hooks/             # Custom React hooks
+│   ├── locales/           # Translation files for i18n
+│   ├── navigation/        # App navigation setup
+│   ├── screens/           # App screens
+│   ├── services/          # API calls, data fetching
+│   ├── store/             # State management
+│   ├── types/             # TypeScript type definitions
+│   └── utils/             # Helper functions
+│
+├── tsconfig.json          # TypeScript configuration
+├── metro.config.js        # Metro bundler configuration
+├── package.json           # Dependencies & scripts
+└── yarn.lock              # Yarn lock file
+
+🚀 You’re Ready!
+
+✅ Run your app and start building with the boilerplate.
+💡 This setup includes TypeScript path aliases, React Query, Zod validation, i18n support, and SVG rendering out of the box.
